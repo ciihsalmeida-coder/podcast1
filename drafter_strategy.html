@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAFTER — Estratégia de Lançamento & Brand Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #A68832;
+  --black: #0A0A0A;
+  --black-soft: #141414;
+  --black-card: #1A1A1A;
+  --black-border: #2A2A2A;
+  --white: #F5F0E8;
+  --white-muted: #B8B0A0;
+  --red-accent: #C44536;
+  --green-accent: #4A7C59;
+  --blue-accent: #3B6B9E;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === NAVIGATION === */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--black-border);
+  padding: 0 40px;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--white-muted);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content { max-width: 900px; position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 8px 24px;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 8vw, 120px);
+  letter-spacing: 6px;
+  line-height: 0.95;
+  margin-bottom: 24px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero-sub {
+  font-size: 20px;
+  color: var(--white-muted);
+  max-width: 640px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+}
+
+.hero-line {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto;
+}
+
+/* === SECTIONS === */
+.section {
+  padding: 100px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin-bottom: 32px;
+}
+
+.section h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  margin-top: 48px;
+}
+
+.section p {
+  color: var(--white-muted);
+  font-size: 16px;
+  max-width: 780px;
+  margin-bottom: 20px;
+}
+
+.section p strong { color: var(--white); font-weight: 600; }
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--black-border);
+  margin: 0 auto;
+  max-width: 1400px;
+}
+
+/* === CARDS GRID === */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+
+.card:hover { border-color: var(--gold-dark); }
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--gold);
+  opacity: 0.2;
+  position: absolute;
+  top: 16px;
+  right: 24px;
+}
+
+.card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* === TWO COLUMNS === */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+/* === PERSONA BLOCK === */
+.persona-block {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  padding: 48px;
+  margin-top: 40px;
+}
+
+.persona-header {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.persona-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.persona-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.persona-role {
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.persona-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.persona-detail-item {
+  border-left: 2px solid var(--black-border);
+  padding-left: 16px;
+}
+
+.persona-detail-item strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.persona-detail-item span {
+  color: var(--white-muted);
+  font-size: 14px;
+}
+
+/* === QUOTE BLOCK === */
+.quote-block {
+  border-left: 3px solid var(--gold);
+  padding: 24px 32px;
+  margin: 32px 0;
+  background: rgba(201,168,76,0.03);
+}
+
+.quote-block p {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--white);
+  max-width: 100%;
+}
+
+.quote-block cite {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* === TIMELINE === */
+.timeline {
+  margin-top: 48px;
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--black-border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+  padding-left: 32px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--gold);
+  background: var(--black);
+  border-radius: 50%;
+}
+
+.timeline-phase {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  color: var(--white-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* === TAG LIST === */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid var(--black-border);
+  color: var(--white-muted);
+  font-weight: 500;
+}
+
+.tag.gold {
+  border-color: var(--gold-dark);
+  color: var(--gold);
+}
+
+/* === SVG CONTAINERS === */
+.svg-container {
+  margin: 48px 0;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.svg-container svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* === BRAND PALETTE === */
+.palette-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.palette-swatch {
+  width: 120px;
+}
+
+.swatch-color {
+  width: 120px;
+  height: 80px;
+  border: 1px solid var(--black-border);
+}
+
+.swatch-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--white-muted);
+  margin-top: 8px;
+}
+
+.swatch-name {
+  font-size: 12px;
+  color: var(--white);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* === TABLE === */
+.strat-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 32px;
+}
+
+.strat-table th {
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.strat-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--black-border);
+  font-size: 14px;
+  color: var(--white-muted);
+  vertical-align: top;
+}
+
+.strat-table td:first-child {
+  color: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* === FULL WIDTH HIGHLIGHT === */
+.highlight-band {
+  background: var(--black-card);
+  border-top: 1px solid var(--black-border);
+  border-bottom: 1px solid var(--black-border);
+  padding: 80px 40px;
+  margin: 40px 0;
+}
+
+.highlight-band .inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* === FOOTER === */
+.footer {
+  padding: 60px 40px;
+  text-align: center;
+  border-top: 1px solid var(--black-border);
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--white-muted);
+  max-width: 100%;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .persona-details { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .section { padding: 60px 24px; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content { animation: fadeUp 1s ease-out; }
+
+/* === METRIC BLOCK === */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.metric-card {
+  text-align: center;
+  padding: 32px 16px;
+  border: 1px solid var(--black-border);
+  background: var(--black-card);
+}
+
+.metric-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white-muted);
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .metrics-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* === PILLAR CARDS === */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.pillar-card {
+  padding: 36px;
+  border: 1px solid var(--black-border);
+  background: var(--black-card);
+  position: relative;
+}
+
+.pillar-icon {
+  margin-bottom: 16px;
+}
+
+.pillar-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  font-size: 14px;
+  color: var(--white-muted);
+  margin-bottom: 12px;
+}
+
+.pillar-topics {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  line-height: 2;
+}
+
+@media (max-width: 700px) {
+  .pillar-grid { grid-template-columns: 1fr; }
+}
+
+/* voice spectrum */
+.voice-spectrum {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: 32px 0;
+  height: 60px;
+}
+
+.voice-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--black);
+  transition: flex 0.3s;
+}
+
+.voice-bar.active {
+  flex: 2.5;
+  color: var(--black);
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">DRAFTER</div>
+    <ul class="nav-links">
+      <li><a href="#conceito">Conceito</a></li>
+      <li><a href="#publico">Público</a></li>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="#estrategia">Estratégia</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#lancamento">Lançamento</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Documento Estratégico Confidencial — MZen × Hubbiz</div>
+    <h1><span>DRAFTER</span><br>PODCAST DE COMEX</h1>
+    <p class="hero-sub">Estratégia de marca, posicionamento de mercado e plano de lançamento para o podcast de gestão e crescimento feito pro agenciador de carga brasileiro.</p>
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 01: CONCEITO -->
+<!-- ============================================ -->
+<section class="section" id="conceito">
+  <span class="section-label">01 — Conceito Central</span>
+  <h2>A ENGENHARIA DO<br>CRESCIMENTO</h2>
+  
+  <p>O Drafter nasce de uma constatação dura: <strong>o comércio exterior brasileiro tem podcasts sobre legislação, portos e câmbio — mas nenhum que ajude o agente de carga a crescer como negócio.</strong> O mercado fala sobre movimentar carga. Ninguém fala sobre como o agenciador faz o negócio dele crescer.</p>
+
+  <p>O nome "Drafter" vem do universo do próprio público: no comex, o <strong>Draft do BL</strong> (Bill of Lading) é o momento de corrigir informações antes da emissão final do documento de transporte. É a última chance de evitar prejuízo. A metáfora é precisa — no podcast, vamos corrigir o "rascunho" da gestão antes que ele custe caro.</p>
+
+  <div class="quote-block">
+    <p>"Enquanto todos focam em movimentar carga, nós focamos em movimentar o seu negócio."</p>
+    <cite>— Assinatura conceitual do Drafter</cite>
+  </div>
+
+  <h3>O Conceito em Uma Frase</h3>
+  <p><strong>Drafter é o podcast que fala de gestão, vendas e crescimento direto pro agenciador de carga.</strong> Não é entretenimento — é conteúdo de trabalho. Cada episódio é um "draft" que o dono do agente pode usar pra revisar e corrigir uma engrenagem do negócio dele.</p>
+
+  <h3>Tese Central do Projeto</h3>
+  <p>O podcast não é o produto — é a <strong>porta de entrada do ecossistema MZen + Hubbiz</strong>. Ele mostra competência, constrói confiança e puxa demanda qualificada pros serviços das duas empresas. A lógica: <strong>episódio gratuito que mostra a dor → serviço pago que resolve.</strong></p>
+
+  <!-- SVG: Concept Flywheel -->
+  <div class="svg-container">
+    <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- Background -->
+      <rect width="900" height="420" fill="#0A0A0A"/>
+      
+      <!-- Central circle -->
+      <circle cx="450" cy="210" r="70" fill="none" stroke="#C9A84C" stroke-width="2"/>
+      <text x="450" y="200" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="20" fill="#C9A84C" letter-spacing="3">DRAFTER</text>
+      <text x="450" y="222" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Ecossistema</text>
+      
+      <!-- Outer orbit -->
+      <circle cx="450" cy="210" r="160" fill="none" stroke="#2A2A2A" stroke-width="1" stroke-dasharray="4 6"/>
+      
+      <!-- Node 1: Conteúdo -->
+      <circle cx="450" cy="50" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="450" y="46" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">CONTEÚDO</text>
+      <text x="450" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">Podcast + Clips</text>
+      
+      <!-- Node 2: Autoridade -->
+      <circle cx="601" cy="128" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="601" y="124" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">AUTORIDADE</text>
+      <text x="601" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">Referência Comex</text>
+      
+      <!-- Node 3: Demanda -->
+      <circle cx="601" cy="292" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="601" y="288" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">DEMANDA</text>
+      <text x="601" y="302" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">Leads qualificados</text>
+      
+      <!-- Node 4: Serviços -->
+      <circle cx="450" cy="370" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="450" y="366" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">SERVIÇOS</text>
+      <text x="450" y="380" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">MZen + Hubbiz</text>
+      
+      <!-- Node 5: Cases -->
+      <circle cx="299" cy="292" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="299" y="288" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">CASES</text>
+      <text x="299" y="302" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">Prova social</text>
+      
+      <!-- Node 6: Rede -->
+      <circle cx="299" cy="128" r="36" fill="#1A1A1A" stroke="#C9A84C" stroke-width="1.5"/>
+      <text x="299" y="124" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#F5F0E8" letter-spacing="1">REDE</text>
+      <text x="299" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B8B0A0">Comunidade comex</text>
+      
+      <!-- Connecting arrows (clockwise) -->
+      <path d="M 475 55 Q 540 60 585 100" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      <path d="M 625 155 Q 640 220 625 265" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      <path d="M 580 315 Q 530 350 480 365" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      <path d="M 420 365 Q 370 350 325 315" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      <path d="M 280 265 Q 265 220 280 155" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      <path d="M 320 100 Q 370 65 425 55" stroke="#C9A84C" stroke-width="1" fill="none" marker-end="url(#arrowGold)"/>
+      
+      <!-- Arrow marker -->
+      <defs>
+        <marker id="arrowGold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="none" stroke="#C9A84C" stroke-width="1"/>
+        </marker>
+      </defs>
+      
+      <!-- Labels on right side -->
+      <text x="730" y="100" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">FLYWHEEL</text>
+      <text x="730" y="118" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">Conteúdo gera autoridade,</text>
+      <text x="730" y="134" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">autoridade gera demanda,</text>
+      <text x="730" y="150" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">demanda gera serviços,</text>
+      <text x="730" y="166" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">serviços geram cases,</text>
+      <text x="730" y="182" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">cases alimentam conteúdo.</text>
+    </svg>
+  </div>
+
+  <h3>As 5 Dores que o Drafter Resolve (E Que Se Tornam Episódios)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-number">01</span>
+      <h4>Síndrome do Dono-Vendedor</h4>
+      <p>O negócio para quando o dono sai. Todo conhecimento, toda a carteira e toda a estratégia estão na cabeça de uma pessoa. O crescimento tem um teto: a disponibilidade do fundador.</p>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag gold">Funil autônomo</span>
+        <span class="tag">SDR estruturado</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-number">02</span>
+      <h4>Vazamento de Leads</h4>
+      <p>Investe em Intermodal, em prospecção, em marketing — mas os contatos esfriam em 48h. Sem CRM, sem cadência, sem follow-up. Marketing gera "curiosos", não clientes.</p>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag gold">Funil 360</span>
+        <span class="tag">CRM + Cadência</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-number">03</span>
+      <h4>Commoditização</h4>
+      <p>O agente de carga é "mais um" no mercado. O cliente troca por R$10 de diferença no frete. Sem marca, sem posicionamento, sem valor percebido — guerra de centavos que corrói margem.</p>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag gold">Posicionamento</span>
+        <span class="tag">Venda consultiva</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-number">04</span>
+      <h4>Turnover de Talentos</h4>
+      <p>Gasta meses treinando um vendedor que sai e leva a carteira pro concorrente. Sem cultura, sem plano de carreira, sem sistema de retenção. O agente de carga vira escola do mercado.</p>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag gold">DHO + Cultura</span>
+        <span class="tag">Identidade Org.</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-number">05</span>
+      <h4>Voo às Cegas</h4>
+      <p>O dono não sabe quanto vai faturar até o BL ser emitido. Sem métricas, sem funil medido, sem previsibilidade. Decisões são tomadas por "feeling", não por dados.</p>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag gold">OKRs + Métricas</span>
+        <span class="tag">Dashboard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 02: PÚBLICO-ALVO -->
+<!-- ============================================ -->
+<section class="section" id="publico">
+  <span class="section-label">02 — Público-Alvo & ICP</span>
+  <h2>QUEM OUVE O DRAFTER</h2>
+
+  <p>O Drafter não fala com "todo mundo do comex". Ele fala com <strong>donos, sócios e gestores de agentes de carga (NVOCC/freight forwarders)</strong> que já faturam, já têm time, mas estão presos entre o operacional e o crescimento. São pessoas que querem profissionalizar — mas não sabem como.</p>
+
+  <div class="persona-block">
+    <div class="persona-header">
+      <div class="persona-avatar">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="12" r="6" stroke="#0A0A0A" stroke-width="2"/>
+          <path d="M6 28c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#0A0A0A" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="persona-name">Persona Primária: "O Agenciador"</div>
+        <div class="persona-role">Dono ou Sócio-Diretor de Agente de Carga</div>
+      </div>
+    </div>
+    <div class="persona-details">
+      <div class="persona-detail-item">
+        <strong>Faturamento</strong>
+        <span>R$ 2M–20M/ano. Grande o suficiente pra ter dor de gestão, pequeno demais pra ter time de marketing e RH interno.</span>
+      </div>
+      <div class="persona-detail-item">
+        <strong>Equipe</strong>
+        <span>5 a 40 colaboradores. Normalmente 2-5 vendedores + operacional. Sem SDR, sem CRM organizado, sem funil.</span>
+      </div>
+      <div class="persona-detail-item">
+        <strong>Dor principal</strong>
+        <span>"Eu sou o negócio. Se eu saio de férias, a empresa para." Quer crescer mas não sabe como tirar a empresa das próprias costas.</span>
+      </div>
+      <div class="persona-detail-item">
+        <strong>Onde está</strong>
+        <span>Intermodal, Procomex, Global Trade Summit, LinkedIn, grupos de WhatsApp do setor. Não consome podcast de comex sobre gestão — porque não existe.</span>
+      </div>
+      <div class="persona-detail-item">
+        <strong>O que consome</strong>
+        <span>Conteúdo operacional de comex (legislação, portos). Não consome conteúdo de gestão porque nunca achou nada específico pro setor dele.</span>
+      </div>
+      <div class="persona-detail-item">
+        <strong>Objeção</strong>
+        <span>"Isso funciona pra empresa grande, não pra agente de carga." Precisa ver que é específico pro mundo dele — linguagem, exemplos, métricas do setor.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Persona Secundária: O Gestor Comercial</h3>
+  <p>Diretor comercial ou gerente de vendas dentro de agentes de carga maiores (40+ pessoas). Não é o dono, mas é quem sofre no dia-a-dia com time desalinhado, meta sem processo e CRM ignorado. <strong>É o influenciador interno</strong> — ele que vai levar o Drafter pro dono e dizer "a gente precisa disso".</p>
+
+  <h3>Quem NÃO é o Público</h3>
+  <p>Despachantes aduaneiros, importadores/exportadores diretos, profissionais de logística interna de indústria, estudantes de comex. Esses podem até ouvir, mas <strong>o conteúdo não é desenhado pra eles</strong>. Foco é quem pode contratar MZen e Hubbiz — e esse é o agente de carga em crescimento.</p>
+
+  <!-- SVG: ICP Bullseye -->
+  <div class="svg-container">
+    <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect width="800" height="340" fill="#0A0A0A"/>
+      
+      <!-- Concentric circles -->
+      <circle cx="240" cy="170" r="140" fill="none" stroke="#2A2A2A" stroke-width="1"/>
+      <circle cx="240" cy="170" r="100" fill="none" stroke="#2A2A2A" stroke-width="1"/>
+      <circle cx="240" cy="170" r="60" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="240" cy="170" r="20" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="2"/>
+      
+      <!-- Center dot -->
+      <circle cx="240" cy="170" r="4" fill="#C9A84C"/>
+      
+      <!-- Ring labels -->
+      <text x="240" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#C9A84C" letter-spacing="1">CORE</text>
+      <text x="240" y="172" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#B8B0A0">ICP</text>
+      
+      <text x="240" y="120" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#B8B0A0">Donos de agentes</text>
+      <text x="240" y="132" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#B8B0A0">R$ 2M–20M</text>
+      
+      <text x="240" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#666">Gestores comerciais</text>
+      <text x="240" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#666">de agentes maiores</text>
+      
+      <text x="240" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#444">Profissionais de comex</text>
+      <text x="240" y="56" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#444">(audiência ampla)</text>
+      
+      <!-- Right side annotations -->
+      <line x1="420" y1="60" x2="700" y2="60" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="420" y1="140" x2="700" y2="140" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="420" y1="220" x2="700" y2="220" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="420" y1="300" x2="700" y2="300" stroke="#2A2A2A" stroke-width="1"/>
+      
+      <text x="430" y="56" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">AUDIÊNCIA</text>
+      <text x="430" y="78" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">Escuta, compartilha, dá alcance. Não compra.</text>
+      
+      <text x="430" y="136" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">INFLUENCIADOR</text>
+      <text x="430" y="158" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">Leva o conteúdo pro decisor. Valida internamente.</text>
+      
+      <text x="430" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">PROSPECT</text>
+      <text x="430" y="238" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">Dono com dor ativa. Pronto pra conversar sobre serviço.</text>
+      
+      <text x="430" y="296" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">CLIENTE</text>
+      <text x="430" y="318" font-family="DM Sans, sans-serif" font-size="12" fill="#B8B0A0">Contrata MZen e/ou Hubbiz. Vira case no podcast.</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 03: BRAND VOICE & IDENTIDADE -->
+<!-- ============================================ -->
+<section class="section" id="brand">
+  <span class="section-label">03 — Brand Voice & Identidade Visual</span>
+  <h2>TOM DE VOZ &<br>PERSONALIDADE</h2>
+
+  <p>O Drafter precisa soar como <strong>dois consultores conversando no bar depois de um dia de evento</strong> — diretos, sem firula, com conhecimento real e sem medo de apontar o que está errado. Não é acadêmico, não é motivacional, não é "dicas rápidas". É conversa de quem já viu o bastidor.</p>
+
+  <h3>Arquétipo de Marca: O Estrategista Pragmático</h3>
+  <p>Mistura autoridade com acessibilidade. Sabe do que fala, já fez na prática, mas não se leva a sério demais. <strong>Fala "a verdade que o setor não quer ouvir"</strong>, mas com respeito e com solução na mesa. Não é guru — é parceiro de negócio.</p>
+
+  <!-- Voice Spectrum -->
+  <div class="voice-spectrum">
+    <div class="voice-bar" style="background: #333; color: #888;">Formal</div>
+    <div class="voice-bar" style="background: #444; color: #aaa;">Técnico</div>
+    <div class="voice-bar active" style="background: var(--gold); font-weight: 700;">Direto</div>
+    <div class="voice-bar active" style="background: var(--gold-light);">Provocador</div>
+    <div class="voice-bar" style="background: #444; color: #aaa;">Casual</div>
+    <div class="voice-bar" style="background: #333; color: #888;">Gíria</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>Assim Falamos</h3>
+      <p><strong>"Seu draft tá com erro."</strong> — Direto ao ponto, usando a linguagem do setor.</p>
+      <p><strong>"Intermodal sem CRM é turismo corporativo."</strong> — Provocação inteligente que gera identificação.</p>
+      <p><strong>"Vamos abrir o motor do agente e ver o que tá travando."</strong> — Metáfora mecânica, tom de quem vai resolver.</p>
+      <p><strong>"Isso aqui não é post de LinkedIn — é processo real."</strong> — Diferenciação clara contra superficialidade.</p>
+    </div>
+    <div>
+      <h3>Assim NÃO Falamos</h3>
+      <p><strong>"Vamos juntos nessa jornada transformadora!"</strong> — Motivacional vazio. Foge da gente como de atraso no draft.</p>
+      <p><strong>"Conteúdo exclusivo para empoderar líderes."</strong> — Genérico, poderia ser qualquer podcast de qualquer setor.</p>
+      <p><strong>"Top 5 dicas para vender mais."</strong> — Clickbait raso. Nosso público já passou dessa fase.</p>
+      <p><strong>"Disrupting the freight forwarding industry."</strong> — Jargão de startup. Nosso público fala em BL, não em série A.</p>
+    </div>
+  </div>
+
+  <h3>Manifesto do Tom</h3>
+  <div class="quote-block">
+    <p>Falamos a linguagem do embarque, mas pensamos como conselho de administração. Nosso conteúdo é a caneta vermelha no rascunho da gestão do agenciador — e junto da correção, vem a solução.</p>
+  </div>
+
+  <h3>Tagline & Assinaturas</h3>
+  <table class="strat-table">
+    <thead>
+      <tr>
+        <th>Uso</th>
+        <th>Texto</th>
+        <th>Quando usar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tagline principal</td>
+        <td>Corrigindo a rota, movimentando o negócio.</td>
+        <td>Toda comunicação oficial, assinatura de episódio</td>
+      </tr>
+      <tr>
+        <td>Subtítulo descritivo</td>
+        <td>A Engenharia do Crescimento no Comex</td>
+        <td>Bio de plataformas, media kit, Spotify</td>
+      </tr>
+      <tr>
+        <td>CTA dos episódios</td>
+        <td>Confere as informações. Ajusta o processo. Emite o sucesso.</td>
+        <td>Encerramento de cada episódio (assinatura falada)</td>
+      </tr>
+      <tr>
+        <td>Provocação social</td>
+        <td>Seu draft tá com erro.</td>
+        <td>Reels, carrosséis, cortes provocativos</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Identidade Visual — Direções de Refinamento</h3>
+  
+  <p>A identidade visual atual (logotipo D+P em dourado sobre preto) <strong>tem uma base sólida</strong>: paleta premium, sensação de autoridade, contraste forte. Os ajustes a seguir são refinamentos para tirar o aspecto "renderizado por IA" e dar caráter humano à marca.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h4>Simplificar o Monograma</h4>
+      <p>A forma D/P atual tem gradientes e chanfros que parecem 3D renderizado. Caminho: versão flat com espessura de traço uniforme, sem gradiente — apenas gold sólido (#C9A84C). A marca precisa funcionar em 1 cor, em preto e branco, e em tamanhos minúsculos (favicon, ícone de app).</p>
+    </div>
+    <div class="card">
+      <h4>Tipografia com Personalidade</h4>
+      <p>A wordmark "DRAFTER" está boa mas pode ter mais caráter. Considerar uma fonte condensada com cortes mais afiados — algo entre Druk Wide e Tusker Grotesk. O "E" ou "R" pode ter um corte customizado que vire assinatura da marca.</p>
+    </div>
+    <div class="card">
+      <h4>Texturas & Materialidade</h4>
+      <p>Para fugir do "look IA": usar texturas reais nas peças — grain/noise sutil, papel craft, marcas de carimbo, linhas de documento de transporte. O universo visual do BL/Draft é riquíssimo e dá autenticidade que IA não consegue replicar.</p>
+    </div>
+    <div class="card">
+      <h4>Sistema de Uso</h4>
+      <p>Criar versões: (1) Monograma sozinho para avatar/ícone, (2) Monograma + wordmark horizontal para cabeçalhos, (3) Versão empilhada vertical para thumbnails. Todas em gold sólido, branco e preto — sem exceção.</p>
+    </div>
+  </div>
+
+  <h3>Paleta de Cores</h3>
+  <div class="palette-row">
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #C9A84C;"></div>
+      <div class="swatch-label">#C9A84C</div>
+      <div class="swatch-name">Gold Principal</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #E2C97E;"></div>
+      <div class="swatch-label">#E2C97E</div>
+      <div class="swatch-name">Gold Claro</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #0A0A0A;"></div>
+      <div class="swatch-label">#0A0A0A</div>
+      <div class="swatch-name">Preto Base</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #1A1A1A; border: 1px solid #333;"></div>
+      <div class="swatch-label">#1A1A1A</div>
+      <div class="swatch-name">Preto Card</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #F5F0E8;"></div>
+      <div class="swatch-label">#F5F0E8</div>
+      <div class="swatch-name">Branco Quente</div>
+    </div>
+    <div class="palette-swatch">
+      <div class="swatch-color" style="background: #C44536;"></div>
+      <div class="swatch-label">#C44536</div>
+      <div class="swatch-name">Vermelho Erro</div>
+    </div>
+  </div>
+  <p style="margin-top:16px; font-size:14px;">O vermelho-erro (#C44536) é a "caneta vermelha" — usado em edição de vídeo e elementos gráficos que fazem a correção visual (riscando "frete barato" e escrevendo "valor agregado", por exemplo). Esse recurso visual é exclusivo do Drafter e vira assinatura editorial.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 04: ESTRATÉGIA DE MERCADO -->
+<!-- ============================================ -->
+<section class="section" id="estrategia">
+  <span class="section-label">04 — Estratégia de Mercado</span>
+  <h2>POR QUE O NICHO<br>É A ARMA</h2>
+
+  <p>Podcasts de comex existem. Podcasts de gestão existem. Mas <strong>não existe nenhum podcast que fale de gestão especificamente pro agenciador de carga</strong>. Essa é a lacuna. O Drafter não compete com podcast genérico de negócios nem com podcast técnico de comex — ele ocupa um espaço que ninguém ocupa.</p>
+
+  <h3>Análise Competitiva: O Vácuo que Estamos Ocupando</h3>
+
+  <!-- SVG: Competitive Positioning Map -->
+  <div class="svg-container">
+    <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect width="800" height="500" fill="#0A0A0A"/>
+      
+      <!-- Axes -->
+      <line x1="100" y1="420" x2="700" y2="420" stroke="#2A2A2A" stroke-width="1.5"/>
+      <line x1="100" y1="420" x2="100" y2="60" stroke="#2A2A2A" stroke-width="1.5"/>
+      
+      <!-- Axis labels -->
+      <text x="400" y="465" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#B8B0A0" letter-spacing="2">CONTEÚDO → OPERACIONAL . . . . ESTRATÉGICO</text>
+      <text x="40" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#B8B0A0" letter-spacing="2" transform="rotate(-90 40 240)">PÚBLICO → GENÉRICO . . . . NICHADO</text>
+      
+      <!-- Quadrant labels -->
+      <text x="200" y="100" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#444">Genérico + Operacional</text>
+      <text x="600" y="100" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#444">Genérico + Estratégico</text>
+      <text x="200" y="400" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#444">Nichado + Operacional</text>
+      <text x="600" y="400" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#444">Nichado + Estratégico</text>
+      
+      <!-- Competitors as dots -->
+      <!-- Generic operational comex podcasts -->
+      <circle cx="220" cy="180" r="18" fill="rgba(100,100,100,0.3)" stroke="#555" stroke-width="1"/>
+      <text x="220" y="184" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">Comex</text>
+      <text x="220" y="195" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">genéricos</text>
+      
+      <!-- Business podcasts -->
+      <circle cx="550" cy="160" r="22" fill="rgba(100,100,100,0.3)" stroke="#555" stroke-width="1"/>
+      <text x="550" y="157" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">Podcasts de</text>
+      <text x="550" y="168" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">negócios</text>
+
+      <!-- Operational niche podcasts -->
+      <circle cx="260" cy="320" r="15" fill="rgba(100,100,100,0.2)" stroke="#555" stroke-width="1"/>
+      <text x="260" y="324" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">Aduaneiro</text>
+
+      <circle cx="180" cy="290" r="14" fill="rgba(100,100,100,0.2)" stroke="#555" stroke-width="1"/>
+      <text x="180" y="294" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#888">Logística</text>
+      
+      <!-- DRAFTER - unique position -->
+      <circle cx="580" cy="340" r="28" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="2"/>
+      <text x="580" y="336" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="14" fill="#C9A84C" letter-spacing="2">DRAFTER</text>
+      <text x="580" y="352" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#E2C97E">Nichado + Estratégico</text>
+      
+      <!-- Arrow pointing to empty space -->
+      <path d="M 500 380 L 555 355" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrowGold2)"/>
+      <text x="440" y="395" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="1">ESPAÇO VAZIO</text>
+      <text x="440" y="410" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Ninguém ocupa esse quadrante.</text>
+      
+      <defs>
+        <marker id="arrowGold2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="none" stroke="#C9A84C" stroke-width="1"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <h3>A Estratégia de Alavanca: Como o Podcast Vira Receita</h3>
+  <p>O Drafter não precisa de patrocínio, não precisa de audiência massiva e não precisa monetizar com ad reads. Ele monetiza <strong>pela conversão de ouvintes em clientes dos serviços MZen + Hubbiz</strong>. Cada episódio é uma consulta aberta que termina com o ouvinte pensando: "preciso disso no meu agente de carga".</p>
+
+  <!-- SVG: Revenue Funnel -->
+  <div class="svg-container">
+    <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect width="900" height="380" fill="#0A0A0A"/>
+      
+      <!-- Funnel stages -->
+      <polygon points="100,40 800,40 720,110 180,110" fill="rgba(201,168,76,0.06)" stroke="#2A2A2A" stroke-width="1"/>
+      <polygon points="180,115 720,115 660,185 240,185" fill="rgba(201,168,76,0.10)" stroke="#2A2A2A" stroke-width="1"/>
+      <polygon points="240,190 660,190 600,260 300,260" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="1"/>
+      <polygon points="300,265 600,265 550,335 350,335" fill="rgba(201,168,76,0.25)" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Stage labels -->
+      <text x="450" y="72" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#B8B0A0" letter-spacing="2">ALCANCE</text>
+      <text x="450" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#666">Podcast + Reels + LinkedIn + Eventos → audiência ampla de comex</text>
+      
+      <text x="450" y="145" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#B8B0A0" letter-spacing="2">ENGAJAMENTO</text>
+      <text x="450" y="163" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#666">Ouvinte se identifica com a dor → segue, comenta, compartilha, manda pro sócio</text>
+      
+      <text x="450" y="218" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#C9A84C" letter-spacing="2">DIAGNÓSTICO</text>
+      <text x="450" y="236" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">CTA: "Agende um Diagnóstico Growth Comex" → 2 semanas, baixo risco, alta prova</text>
+      
+      <text x="450" y="293" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="#C9A84C" letter-spacing="2">CONTRATO</text>
+      <text x="450" y="315" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#E2C97E">MZen Growth + Hubbiz DHO + CRM Setup + Innovation Sprint</text>
+      
+      <!-- Right annotations -->
+      <text x="760" y="72" font-family="JetBrains Mono, monospace" font-size="9" fill="#555">GRATUITO</text>
+      <text x="760" y="145" font-family="JetBrains Mono, monospace" font-size="9" fill="#555">GRATUITO</text>
+      <text x="680" y="218" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A84C">ENTRADA</text>
+      <text x="620" y="293" font-family="JetBrains Mono, monospace" font-size="9" fill="#C9A84C">RECEITA</text>
+    </svg>
+  </div>
+
+  <h3>Métricas que Importam (NÃO são Downloads)</h3>
+  <p>Para um podcast-alavanca de nicho, <strong>downloads são métrica de vaidade</strong>. O que importa é conversão. 50 ouvintes certos valem mais que 5.000 ouvintes genéricos.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-value">50</div>
+      <div class="metric-label">Ouvintes ICP / episódio<br>(meta mínima viável)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">3</div>
+      <div class="metric-label">Diagnósticos agendados<br>por mês via podcast</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">1</div>
+      <div class="metric-label">Contrato fechado / mês<br>(meta ano 1)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">∞</div>
+      <div class="metric-label">Autoridade acumulada<br>(ativo compounding)</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 05: CONEXÃO COM SERVIÇOS -->
+<!-- ============================================ -->
+<section class="section" id="servicos">
+  <span class="section-label">05 — Conexão Podcast × Serviços</span>
+  <h2>CADA DOR = UM EPISÓDIO<br>= UM SERVIÇO</h2>
+
+  <p>O mapa abaixo conecta cada pilar temático do podcast com os serviços reais da esteira MZen + Hubbiz. O objetivo: <strong>o ouvinte nunca precisa perguntar "como resolver isso?"</strong> — o episódio já mostrou o caminho, e o serviço é a execução.</p>
+
+  <!-- SVG: Service Connection Map -->
+  <div class="svg-container">
+    <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect width="960" height="600" fill="#0A0A0A"/>
+      
+      <!-- Header -->
+      <text x="480" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A84C" letter-spacing="3">MAPA DE CONEXÃO: EPISÓDIO → SERVIÇO</text>
+      
+      <!-- Column headers -->
+      <rect x="40" y="56" width="260" height="36" fill="#1A1A1A" stroke="#2A2A2A"/>
+      <text x="170" y="80" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#C9A84C" letter-spacing="2">PILAR DO PODCAST</text>
+      
+      <rect x="340" y="56" width="280" height="36" fill="#1A1A1A" stroke="#2A2A2A"/>
+      <text x="480" y="80" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#C9A84C" letter-spacing="2">DOR QUE ABORDA</text>
+      
+      <rect x="660" y="56" width="260" height="36" fill="#1A1A1A" stroke="#C9A84C"/>
+      <text x="790" y="80" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#C9A84C" letter-spacing="2">SERVIÇO QUE VENDE</text>
+      
+      <!-- Row 1 -->
+      <rect x="40" y="100" width="260" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="60" y="126" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Funil Comercial 360</text>
+      <text x="60" y="146" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Integração mkt + vendas,</text>
+      <text x="60" y="162" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">prospecção baseada em dados</text>
+      
+      <rect x="340" y="100" width="280" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="360" y="126" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Vazamento de leads</text>
+      <text x="360" y="146" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Investiu em Intermodal e os</text>
+      <text x="360" y="162" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">contatos esfriaram em 48h</text>
+      
+      <rect x="660" y="100" width="260" height="80" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1"/>
+      <text x="680" y="126" font-family="DM Sans, sans-serif" font-size="13" fill="#C9A84C" font-weight="600">MZen Growth</text>
+      <text x="680" y="146" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Diagnóstico + ICP + funil +</text>
+      <text x="680" y="162" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">CRM + campanhas + SDR</text>
+      
+      <!-- Connection arrow 1 -->
+      <line x1="300" y1="140" x2="340" y2="140" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="620" y1="140" x2="660" y2="140" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Row 2 -->
+      <rect x="40" y="188" width="260" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="60" y="214" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Arquitetura de Vendas</text>
+      <text x="60" y="234" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">SDR, CRM, cadência,</text>
+      <text x="60" y="250" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">processo de conversão</text>
+      
+      <rect x="340" y="188" width="280" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="360" y="214" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Síndrome do dono-vendedor</text>
+      <text x="360" y="234" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Não tem processo: toda venda</text>
+      <text x="360" y="250" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">depende de uma pessoa</text>
+      
+      <rect x="660" y="188" width="260" height="80" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1"/>
+      <text x="680" y="214" font-family="DM Sans, sans-serif" font-size="13" fill="#C9A84C" font-weight="600">CRM & SDR Setup</text>
+      <text x="680" y="234" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Powered by AtivaAI —</text>
+      <text x="680" y="250" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">funil + templates + playbook</text>
+      
+      <line x1="300" y1="228" x2="340" y2="228" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="620" y1="228" x2="660" y2="228" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Row 3 -->
+      <rect x="40" y="276" width="260" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="60" y="302" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">DHO & Cultura</text>
+      <text x="60" y="322" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Treinamento, retenção,</text>
+      <text x="60" y="338" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">identidade organizacional</text>
+      
+      <rect x="340" y="276" width="280" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="360" y="302" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Turnover de talentos</text>
+      <text x="360" y="322" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Treina 6 meses, vendedor sai</text>
+      <text x="360" y="338" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">e leva a carteira</text>
+      
+      <rect x="660" y="276" width="260" height="80" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1"/>
+      <text x="680" y="302" font-family="DM Sans, sans-serif" font-size="13" fill="#C9A84C" font-weight="600">Hubbiz DHO</text>
+      <text x="680" y="322" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Diagnóstico org + cultura +</text>
+      <text x="680" y="338" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">cargos + avaliação + PDI</text>
+      
+      <line x1="300" y1="316" x2="340" y2="316" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="620" y1="316" x2="660" y2="316" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Row 4 -->
+      <rect x="40" y="364" width="260" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="60" y="390" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">OKRs & Métricas</text>
+      <text x="60" y="410" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Gestão estratégica, dashboards,</text>
+      <text x="60" y="426" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">previsibilidade financeira</text>
+      
+      <rect x="340" y="364" width="280" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="360" y="390" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Voo às cegas</text>
+      <text x="360" y="410" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Não sabe o faturamento</text>
+      <text x="360" y="426" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">até emitir o BL</text>
+      
+      <rect x="660" y="364" width="260" height="80" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1"/>
+      <text x="680" y="390" font-family="DM Sans, sans-serif" font-size="13" fill="#C9A84C" font-weight="600">Comex Revenue System</text>
+      <text x="680" y="410" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">MZen + Hubbiz integrado:</text>
+      <text x="680" y="426" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">cultura + CRM + marketing</text>
+      
+      <line x1="300" y1="404" x2="340" y2="404" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="620" y1="404" x2="660" y2="404" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Row 5 -->
+      <rect x="40" y="452" width="260" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="60" y="478" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">IA & Inovação</text>
+      <text x="60" y="498" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Automação, base de conhecimento,</text>
+      <text x="60" y="514" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">IA aplicada a processos reais</text>
+      
+      <rect x="340" y="452" width="280" height="80" fill="none" stroke="#2A2A2A"/>
+      <text x="360" y="478" font-family="DM Sans, sans-serif" font-size="13" fill="#F5F0E8" font-weight="600">Commoditização</text>
+      <text x="360" y="498" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">Agência é "mais uma", compete</text>
+      <text x="360" y="514" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">só por preço, sem diferencial</text>
+      
+      <rect x="660" y="452" width="260" height="80" fill="rgba(201,168,76,0.05)" stroke="#C9A84C" stroke-width="1"/>
+      <text x="680" y="478" font-family="DM Sans, sans-serif" font-size="13" fill="#C9A84C" font-weight="600">Innovation Sprint</text>
+      <text x="680" y="498" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">4 semanas: mapeamento +</text>
+      <text x="680" y="514" font-family="DM Sans, sans-serif" font-size="11" fill="#B8B0A0">protótipo IA + governança</text>
+      
+      <line x1="300" y1="492" x2="340" y2="492" stroke="#2A2A2A" stroke-width="1"/>
+      <line x1="620" y1="492" x2="660" y2="492" stroke="#C9A84C" stroke-width="1.5"/>
+      
+      <!-- Bottom note -->
+      <text x="480" y="570" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#555">Produto de entrada para todos os pilares: Diagnóstico Growth Comex (2 semanas) → baixo risco, alta demonstração de valor</text>
+    </svg>
+  </div>
+
+  <h3>Pilares de Conteúdo</h3>
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1"/>
+          <path d="M12 24V16l6-6 6 6v8" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <line x1="18" y1="18" x2="18" y2="24" stroke="#C9A84C" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h4>Funil & Dados</h4>
+      <p>Prospecção inteligente, integração marketing-vendas, métricas de conversão. O "como" do pipeline.</p>
+      <div class="pillar-topics">→ SDR para comex<br>→ CRM que funciona<br>→ Cadência de follow-up<br>→ Métricas de funil real</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1"/>
+          <circle cx="18" cy="14" r="4" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <path d="M10 28c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <h4>Pessoas & Cultura</h4>
+      <p>DHO, retenção, identidade organizacional, meritocracia. O lado humano que sustenta o crescimento do agente.</p>
+      <div class="pillar-topics">→ Contratar o perfil certo<br>→ Reter sem depender de salário<br>→ Cultura como diferencial<br>→ PDI que funciona</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1"/>
+          <rect x="11" y="11" width="14" height="14" rx="2" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <line x1="11" y1="18" x2="25" y2="18" stroke="#C9A84C" stroke-width="1"/>
+          <line x1="18" y1="11" x2="18" y2="25" stroke="#C9A84C" stroke-width="1"/>
+        </svg>
+      </div>
+      <h4>Estratégia & Escala</h4>
+      <p>OKRs, planejamento real, métricas, previsibilidade. Tirar a gestão do "achismo".</p>
+      <div class="pillar-topics">→ OKR pro agenciador<br>→ Dashboard enxuto<br>→ Governança simplificada<br>→ Plano 90 dias</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1"/>
+          <path d="M14 22l4-8 4 8" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+          <circle cx="18" cy="14" r="2" stroke="#C9A84C" stroke-width="1" fill="none"/>
+          <line x1="18" y1="16" x2="18" y2="26" stroke="#C9A84C" stroke-width="1"/>
+        </svg>
+      </div>
+      <h4>Marca & Posicionamento</h4>
+      <p>Branding, comunicação, employer branding, sair da guerra de preço. Valor percebido.</p>
+      <div class="pillar-topics">→ Posicionar sem ser "guru"<br>→ Employer branding comex<br>→ Conteúdo de autoridade<br>→ Evento como marketing</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 06: PLANO DE LANÇAMENTO -->
+<!-- ============================================ -->
+<section class="section" id="lancamento">
+  <span class="section-label">06 — Plano de Lançamento</span>
+  <h2>CRONOGRAMA<br>DE LANÇAMENTO</h2>
+
+  <p>A estratégia de lançamento do Drafter tem 3 fases: <strong>pré-lançamento (construção de expectativa), lançamento (impacto concentrado) e sustentação (ritmo e conversão)</strong>. O alvo é lançar o podcast com 3 episódios já gravados, teaser em circulação e uma lista de convidados estratégicos confirmados.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-phase">Fase 0 — Semanas 1-2 (Fundação)</div>
+      <div class="timeline-title">INFRAESTRUTURA & BRAND</div>
+      <div class="timeline-desc">
+        Finalizar identidade visual (refinamento do logo, sistema de uso, templates). Definir setup técnico: equipamento, local de gravação, software de edição. Criar perfis nas plataformas (Spotify, YouTube, Apple Podcasts). Desenvolver media kit para convidados. Definir formato final: duração (40-60 min), frequência (quinzenal para viabilidade), estrutura de episódio (abertura com provocação → mergulho no tema → ferramenta prática → CTA).
+      </div>
+      <div class="tags">
+        <span class="tag gold">Identidade visual</span>
+        <span class="tag">Setup técnico</span>
+        <span class="tag">Templates</span>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-phase">Fase 1 — Semanas 3-5 (Pré-Lançamento)</div>
+      <div class="timeline-title">GRAVAÇÃO DO BANCO & AQUECIMENTO</div>
+      <div class="timeline-desc">
+        Gravar os 3 primeiros episódios (banco de segurança). Episódio piloto: "Por que seu agente de carga não cresce?" (manifesto do Drafter). Produzir teaser de 60 segundos ("Pílula Drafter"). Iniciar campanha de aquecimento no LinkedIn e Instagram: posts provocativos com a linguagem da "caneta vermelha" — sem revelar o podcast ainda, só gerando conversa sobre as dores. Acionar rede de contatos do setor com convite pessoal. Convidar 3-5 gestores de agentes de carga como convidados dos episódios iniciais (garante audiência comprometida no lançamento).
+      </div>
+      <div class="tags">
+        <span class="tag gold">3 episódios gravados</span>
+        <span class="tag">Teaser produzido</span>
+        <span class="tag">Aquecimento social</span>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-phase">Fase 2 — Semana 6 (Lançamento)</div>
+      <div class="timeline-title">DIA D — LANÇAMENTO CONCENTRADO</div>
+      <div class="timeline-desc">
+        Publicar os 3 episódios de uma vez (estratégia Netflix — dá volume imediato e permite binge). Lançar teaser como Reel/Short em todas as plataformas. Ativar rede de convidados: cada um divulga o episódio em que participou. Campanha no LinkedIn com a narrativa "o podcast de gestão feito pro agenciador de carga". Enviar para grupos de WhatsApp estratégicos do setor. Se possível, vincular o lançamento a um evento de comex (Intermodal ou similar) para ter cobertura cruzada.
+      </div>
+      <div class="tags">
+        <span class="tag gold">3 episódios ao vivo</span>
+        <span class="tag gold">Convidados ativados</span>
+        <span class="tag">Campanha LinkedIn</span>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-phase">Fase 3 — Semanas 7+ (Sustentação)</div>
+      <div class="timeline-title">RITMO QUINZENAL & FUNIL ATIVO</div>
+      <div class="timeline-desc">
+        Publicar 1 episódio a cada 2 semanas (cadência sustentável para operação enxuta). Cada episódio gera: 3-5 cortes para Reels/Shorts, 1 carrossel LinkedIn, 1 post-resumo. CTA fixo em todo episódio: "Agende um Diagnóstico Growth Comex gratuito". Iniciar coleta de perguntas da audiência para pautar episódios futuros. Medir: cliques no CTA, diagnósticos agendados, contratos originados do podcast. Ajustar conteúdo baseado no que converte, não no que tem mais play.
+      </div>
+      <div class="tags">
+        <span class="tag gold">Quinzenal</span>
+        <span class="tag">5 cortes / episódio</span>
+        <span class="tag">CTA ativo</span>
+        <span class="tag">Métricas de conversão</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Formato do Episódio</h3>
+  
+  <!-- SVG: Episode Structure -->
+  <div class="svg-container">
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect width="900" height="200" fill="#0A0A0A"/>
+      
+      <!-- Timeline bar -->
+      <rect x="50" y="80" width="800" height="40" rx="4" fill="#1A1A1A" stroke="#2A2A2A"/>
+      
+      <!-- Segments -->
+      <rect x="50" y="80" width="100" height="40" rx="4" fill="rgba(196,69,54,0.3)" stroke="#C44536"/>
+      <text x="100" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="12" fill="#C44536" letter-spacing="1">PROVOCAÇÃO</text>
+      
+      <rect x="155" y="80" width="80" height="40" fill="rgba(201,168,76,0.1)" stroke="#2A2A2A"/>
+      <text x="195" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="12" fill="#C9A84C" letter-spacing="1">CONTEXTO</text>
+      
+      <rect x="240" y="80" width="300" height="40" fill="rgba(201,168,76,0.2)" stroke="#C9A84C"/>
+      <text x="390" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="14" fill="#C9A84C" letter-spacing="1">MERGULHO NO TEMA</text>
+      
+      <rect x="545" y="80" width="140" height="40" fill="rgba(74,124,89,0.2)" stroke="#4A7C59"/>
+      <text x="615" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="12" fill="#4A7C59" letter-spacing="1">FERRAMENTA</text>
+      
+      <rect x="690" y="80" width="80" height="40" fill="rgba(201,168,76,0.1)" stroke="#2A2A2A"/>
+      <text x="730" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="12" fill="#B8B0A0" letter-spacing="1">RECAP</text>
+      
+      <rect x="775" y="80" width="75" height="40" rx="4" fill="rgba(201,168,76,0.15)" stroke="#C9A84C"/>
+      <text x="812" y="105" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="12" fill="#C9A84C" letter-spacing="1">CTA</text>
+      
+      <!-- Time markers -->
+      <text x="100" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">0-5 min</text>
+      <text x="195" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">5-8</text>
+      <text x="390" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">8-30 min</text>
+      <text x="615" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">30-40</text>
+      <text x="730" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">40-43</text>
+      <text x="812" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#666">43-45</text>
+      
+      <!-- Annotations -->
+      <text x="100" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C44536">"Seu draft tá</text>
+      <text x="100" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C44536">com erro."</text>
+      
+      <text x="615" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#4A7C59">Framework aplicável</text>
+      <text x="615" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#4A7C59">+ template gratuito</text>
+      
+      <text x="812" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C9A84C">Diagnóstico</text>
+      <text x="812" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C9A84C">Growth Comex</text>
+    </svg>
+  </div>
+
+  <h3>Primeiras 10 Pautas Sugeridas</h3>
+  <table class="strat-table">
+    <thead>
+      <tr>
+        <th>Ep.</th>
+        <th>Título (Provocativo)</th>
+        <th>Pilar</th>
+        <th>Serviço Conectado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>"Por que seu agente de carga não cresce?" — O Manifesto Drafter</td>
+        <td>Estratégia</td>
+        <td>Diagnóstico Growth</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>"Você foi na Intermodal e voltou só com cartão de visita?"</td>
+        <td>Funil</td>
+        <td>CRM & SDR Setup</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>"Seu vendedor saiu e levou a carteira — o que deu errado?"</td>
+        <td>Pessoas</td>
+        <td>Hubbiz DHO</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>"Quanto seu agente de carga vai faturar mês que vem? Se não sabe, sente."</td>
+        <td>Estratégia</td>
+        <td>Revenue System</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>"SDR no agente de carga: prospecção não pode ser na base do almoço"</td>
+        <td>Funil</td>
+        <td>MZen Growth</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>"Seu agente de carga é commodity — e isso tem conserto"</td>
+        <td>Marca</td>
+        <td>MZen Marketing Labs</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>"Cultura organizacional pra agente de carga? Sim, e é urgente."</td>
+        <td>Pessoas</td>
+        <td>Hubbiz Identidade Org.</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>"IA no comex: o que é real e o que é LinkedIn fiction"</td>
+        <td>Inovação</td>
+        <td>Innovation Sprint</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>"O agenciador que vende: como tirar o negócio das suas costas"</td>
+        <td>Funil + Pessoas</td>
+        <td>Revenue System</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>"Convidado: agenciador que profissionalizou a operação (e o que mudou)"</td>
+        <td>Case real</td>
+        <td>Todos (prova social)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Distribuição: O Corte é o Rei</h3>
+  <p>No nicho de comex, <strong>LinkedIn é a plataforma primária</strong> — é onde o decisor está, é onde ele consome conteúdo profissional. Instagram é secundário (para awareness e humanização). YouTube fica para o episódio completo. A estratégia de distribuição é: <strong>1 episódio → 5 peças de conteúdo</strong>.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h4>Episódio Completo</h4>
+      <p>YouTube (vídeo) + Spotify/Apple (áudio). 40-45 minutos. Publicação quinzenal, terça-feira 7h.</p>
+    </div>
+    <div class="card">
+      <h4>3 Cortes para Reels/Shorts</h4>
+      <p>Trechos de 30-90 segundos com legenda e recurso visual da "caneta vermelha". Publicação nos 3 dias seguintes ao episódio.</p>
+    </div>
+    <div class="card">
+      <h4>1 Carrossel LinkedIn</h4>
+      <p>5-7 slides resumindo o framework do episódio. Tom editorial, layout premium com a paleta Drafter.</p>
+    </div>
+    <div class="card">
+      <h4>1 Post-Resumo</h4>
+      <p>Texto longo no LinkedIn com as 3 principais lições + CTA para o episódio completo. Publicado na semana seguinte (entre episódios).</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================ -->
+<!-- SECTION 07: RISCOS E DECISÕES -->
+<!-- ============================================ -->
+<section class="section">
+  <span class="section-label">07 — Riscos & Decisões Pendentes</span>
+  <h2>O QUE PODE DAR ERRADO<br>(E COMO PROTEGER)</h2>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h4>Risco: Virar "Mais um Podcast"</h4>
+      <p><strong>Mitigação:</strong> Manter o foco cirúrgico no agente de carga. No momento que generalizar para "comex" genérico, perde a razão de existir. Cada episódio deve ter pelo menos 1 exemplo específico do dia-a-dia do agenciador. Se um tema não se aplica a esse público, não entra.</p>
+    </div>
+    <div class="card">
+      <h4>Risco: Não Converter em Serviço</h4>
+      <p><strong>Mitigação:</strong> CTA não pode ser genérico. Todo episódio termina com "Diagnóstico Growth Comex gratuito" + link direto para agendar. Medir semanalmente: quantos diagnósticos foram agendados via podcast.</p>
+    </div>
+    <div class="card">
+      <h4>Risco: Cadência Morre</h4>
+      <p><strong>Mitigação:</strong> Formato quinzenal (não semanal) com banco de 3 episódios. Se um host não pode, o outro grava solo com convidado. Nunca prometer semanal — melhor quinzenal consistente do que semanal irregular.</p>
+    </div>
+    <div class="card">
+      <h4>Risco: Tom Vira Arrogante</h4>
+      <p><strong>Mitigação:</strong> "Direto" não é "presunçoso". Sempre trazer vulnerabilidade: "a gente também erra", "já vimos isso dar errado assim". O humor é a válvula — piada interna do setor cria cumplicidade, não distância.</p>
+    </div>
+  </div>
+
+  <h3>Decisões que Precisam Ser Tomadas</h3>
+  <table class="strat-table">
+    <thead>
+      <tr>
+        <th>Decisão</th>
+        <th>Opções</th>
+        <th>Recomendação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frequência</td>
+        <td>Semanal vs. Quinzenal</td>
+        <td>Quinzenal. Melhor qualidade, sustentável com 2 operações (MZen + Hubbiz).</td>
+      </tr>
+      <tr>
+        <td>Formato visual</td>
+        <td>Vídeo + áudio vs. Só áudio</td>
+        <td>Vídeo + áudio. Cortes de vídeo são o principal combustível de distribuição.</td>
+      </tr>
+      <tr>
+        <td>Convidados</td>
+        <td>Todo episódio vs. Alternado</td>
+        <td>Alternado: episódios solo (hosts) + episódios com convidado. Solo garante controle editorial.</td>
+      </tr>
+      <tr>
+        <td>CTA principal</td>
+        <td>Diagnóstico gratuito vs. Material rico vs. Comunidade</td>
+        <td>Diagnóstico gratuito. É o caminho mais curto para contrato — material rico é intermediário demais para o nicho.</td>
+      </tr>
+      <tr>
+        <td>Naming final</td>
+        <td>Drafter vs. Master Draft vs. The Draft Board</td>
+        <td>Drafter. Mais curto, mais memorável, funciona como verbo ("drafter seu negócio"), mais moderno.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: var(--gold); margin-bottom: 16px;">DRAFTER</p>
+  <p>Documento estratégico confidencial — MZen Marketing × Hubbiz</p>
+  <p style="margin-top: 8px; font-size: 12px;">Corrigindo a rota, movimentando o negócio.</p>
+  <p style="margin-top: 24px; font-size: 11px; color: #555;">Versão 1.0 — Junho 2026</p>
+</footer>
+
+</body>
+</html>
